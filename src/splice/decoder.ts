@@ -122,10 +122,17 @@ export function describeMp3(data: Uint8Array) {
   };
 }
 export async function fetchAndCreateAudioUrl(url: string): Promise<string> {
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`HTTP error! Status: ${response.status}`);
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      console.error("Audio fetch failed, status:", response.status);
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+    const blob = await response.blob();
+    return URL.createObjectURL(blob);
   }
-  const blob = await response.blob();
-  return URL.createObjectURL(blob);
+  catch (error) {
+    console.error("Audio playback error:", error);
+    throw error;
+  }
 }
