@@ -121,3 +121,11 @@ export function describeMp3(data: Uint8Array) {
     gaplessHeaders: ["Xing", "Info", "VBRI", "LAME", "Lavc"].filter(x => firstFrame.includes(x))
   };
 }
+export async function fetchAndCreateAudioUrl(url: string): Promise<string> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`HTTP error! Status: ${response.status}`);
+  }
+  const blob = await response.blob();
+  return URL.createObjectURL(blob);
+}
